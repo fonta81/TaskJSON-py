@@ -39,13 +39,13 @@ def QuitarDeCompletados(): # lo regresa a la lista de pendientes
     else: print('No hay tal pendiente en la lista o escriba bien su nombre')
 
 def MostrarTodos(): # imprime tanto completados como pendientes
-    print('='*60)
+    print('-'*60)
     print('PENDIENTES:')
-    print('='*60)
+    print('-'*60)
     for x in Pendientes: print(x)
-    print('='*60)
+    print('-'*60)
     print('COMPLETADOS:')
-    print('='*60)
+    print('-'*60)
     for x in Completados: print(x)
 
 def Guardar(): # lo guarda en un archivo json
@@ -61,13 +61,14 @@ def Cargar(): # lo carga a partir del archivo json
     try:
         with open("Penidentes.json", "r", encoding="utf-8") as archivo:    
             Todo = json.load(archivo)
-        Pendientes = Todo.get(Pendientes)
-        Completados = Todo.get(Completados)
+        Pendientes = Todo.get('Pendientes')
+        Completados = Todo.get('Completados')
+        print('Se cargaron correctamente los datos')
     except: print('No se pudo Cargar los datos correctamente')
 
 def GuarOCarg():
     while True: # usuario selecciona guardar o cargar
-        try: GuardaroCargar = input('1.Guardar       2.Cargar \nElige: '); break
+        try: GuardaroCargar = int(input('1.Guardar       2.Cargar \nElige: ')); break
         except: print('ingrese un valor valido') # int?
     
     if GuardaroCargar in range(1,3): # 1-2?
