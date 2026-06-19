@@ -13,26 +13,30 @@ def NuevoPendiente(): # agrega un nuevo pendiente
 
 def EliminarPendiente(): # elimina el pendiente x completo
     print('Los pendientes actuales son: ') 
-    for x in Pendientes:
-        print(x)
+    MostrarTodos()
     PendienteEliminar = input('Que tarea desea eliminar?: ')
-    Pendientes.remove(PendienteEliminar)
+    if PendienteEliminar in Pendientes: Pendientes.remove(PendienteEliminar) # se revisa si esta en la lista y si es asi se elimina
+    elif PendienteEliminar in Completados: Completados.remove(PendienteEliminar) # se revisa si esta en la lista y si es asi se elimina
+    else: print('No hay tal pendiente en la lista o escriba bien su nombre') # si no esta se muestra un mensjade de error
 
 def CompletarPendiente(): # lo pasa a la lista de completados
     print('Los pendientes actuales son: ') 
     for x in Pendientes:
         print(x)
     Completado = input('Que pendiente quiere dar por completado?: ')
-    Pendientes.remove(Completado) # se elimina de los pendientes
-    Completados.append(Completado) # y se agrega a los completados
-
+    if Completado in Pendientes:
+        Pendientes.remove(Completado) # se elimina de los pendientes
+        Completados.append(Completado) # y se agrega a los completados
+    else: print('No hay tal pendiente en la lista o escriba bien su nombre')
 def QuitarDeCompletados(): # lo regresa a la lista de pendientes
     print('Los completados son: ')
     for x in Completados:
         print(x)
     Quitar = input('Que completado desdea desmarcar?: ')
-    Completados.remove(Quitar)
-    Pendientes.append(Quitar)
+    if Quitar in Completados:
+        Completados.remove(Quitar)
+        Pendientes.append(Quitar)
+    else: print('No hay tal pendiente en la lista o escriba bien su nombre')
 
 def MostrarTodos(): # imprime tanto completados como pendientes
     print('='*60)
