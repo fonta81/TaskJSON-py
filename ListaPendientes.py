@@ -1,27 +1,24 @@
 #para guardar
 import json
 #listas de pendientes y completados
-Pendientes = []
-Completados = []
-Todo = {
+Pendientes = [] # se inicia una lista vacia que guardara los pendientes
+Completados = []  # se inicia una lista vacia que guardara los completados
+Todo = { # se hace un dic para poder guardar y cargar mas adelante
     'Pendientes':Pendientes,
     'Completados':Completados
 }
-
-
-
-def NuevoPendiente():
+def NuevoPendiente(): # agrega un nuevo pendiente
     NewPendiente = input('Nombre del nuevo pendiente: ')
     Pendientes.append(NewPendiente)
 
-def EliminarPendiente():
+def EliminarPendiente(): # elimina el pendiente x completo
     print('Los pendientes actuales son: ') 
     for x in Pendientes:
         print(x)
     PendienteEliminar = input('Que tarea desea eliminar?: ')
     Pendientes.remove(PendienteEliminar)
 
-def CompletarPendiente():
+def CompletarPendiente(): # lo pasa a la lista de completados
     print('Los pendientes actuales son: ') 
     for x in Pendientes:
         print(x)
@@ -29,7 +26,7 @@ def CompletarPendiente():
     Pendientes.remove(Completado) # se elimina de los pendientes
     Completados.append(Completado) # y se agrega a los completados
 
-def QuitarDeCompletados():
+def QuitarDeCompletados(): # lo regresa a la lista de pendientes
     print('Los completados son: ')
     for x in Completados:
         print(x)
@@ -37,7 +34,7 @@ def QuitarDeCompletados():
     Completados.remove(Quitar)
     Pendientes.append(Quitar)
 
-def MostrarTodos():
+def MostrarTodos(): # imprime tanto completados como pendientes
     print('='*60)
     print('PENDIENTES:')
     print('='*60)
@@ -47,7 +44,7 @@ def MostrarTodos():
     print('='*60)
     for x in Completados: print(x)
 
-def Guardar():
+def Guardar(): # lo guarda en un archivo json
     global Todo
     try:
         with open('Penidentes.json', 'w', encoding='utf-8') as archivo:
@@ -55,7 +52,7 @@ def Guardar():
         print('Se guardo correctamente')
     except: print('No se pudo guardar Correctamente')
 
-def Cargar():
+def Cargar(): # lo carga a partir del archivo json
     global Pendientes, completados
     try:
         with open("Penidentes.json", "r", encoding="utf-8") as archivo:    
@@ -65,35 +62,50 @@ def Cargar():
     except: print('No se pudo Cargar los datos correctamente')
 
 def GuarOCarg():
-    GuardaroCargar 
+    while True: # usuario selecciona guardar o cargar
+        try: GuardaroCargar = input('1.Guardar       2.Cargar \nElige: '); break
+        except: print('ingrese un valor valido') # int?
+    
+    if GuardaroCargar in range(1,3): # 1-2?
+        if GuardaroCargar == 1: Guardar() # usa la funcion guardar
+        else: Cargar() # usa la funcion cargar
+    else: print('ingrese un valor valido')
     
 
 def main():
-    print('='*60)
-    print('1.Agregar pendiente')
-    print('2.Eliminar pendiente')
-    print('3.Marcar como completado')
-    print('4.Desmarcar como completado')
-    print('5.Mostrar todos')
-    print('6.Guardar o cargar')
-    print('7.Salir')
     while True:
-        try:elg = int(input('Elige: '));break
-        except: print('ingrese un valor numerico valido')
-    
-    if elg in (range(1,8)):
-        if elg == 1:
-
-        elif elg == 2:
-
-        elif elg == 3:
-
-        elif elg == 4:
-
-        elif elg == 4:
-
-        elif elg == 4:
-
-        else: 
-    else: print('ingrese un valor valido ')
+        print('='*60)
+        print('1.Agregar pendiente')
+        print('2.Eliminar pendiente')
+        print('3.Marcar como completado')
+        print('4.Desmarcar como completado')
+        print('5.Mostrar todos')
+        print('6.Guardar o cargar')
+        print('7.Salir')
+        while True:
+            try:elg = int(input('Elige: '));break
+            except: print('ingrese un valor numerico valido')
         
+        if elg in range(1,8): #1-7?
+            if elg == 1:
+                print('='*60)
+                NuevoPendiente()
+            elif elg == 2:
+                print('='*60)
+                EliminarPendiente()
+            elif elg == 3:
+                print('='*60)
+                CompletarPendiente()
+            elif elg == 4:
+                print('='*60)
+                QuitarDeCompletados()            
+            elif elg == 5:
+                print('='*60)
+                MostrarTodos()
+            elif elg == 6:
+                print('='*60)
+                GuarOCarg()
+            else: break
+        else: print('ingrese un valor valido ')
+            
+main()
