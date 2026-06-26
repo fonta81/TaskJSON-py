@@ -1,22 +1,31 @@
-# Gestor de Tareas Pendientes (To-Do List)
+# To-Do List Manager
 
-Este es un script sencillo de consola escrito en Python que permite gestionar una lista de tareas pendientes y completadas. El programa incluye funcionalidades para agregar, eliminar, marcar y desmarcar tareas, así como persistencia de datos mediante el uso de un archivo en formato JSON.
+An interactive command-line application written in Python that allows you to manage a list of tasks or pending items. It features the ability to add, delete, and modify their status (complete/incomplete), as well as persist the data locally using a JSON file.
 
-## Características
+## Features
 
-* **Agregar tareas**: Permite añadir nuevos pendientes a la lista.
-* **Eliminar tareas**: Elimina por completo una tarea, ya sea que esté pendiente o completada.
-* **Completar tareas**: Mueve una tarea de la lista de pendientes a la lista de completados.
-* **Desmarcar tareas**: Regresa una tarea completada de vuelta a la lista de pendientes.
-* **Mostrar todas las tareas**: Imprime visualmente de forma organizada las tareas pendientes y completadas.
-* **Persistencia de datos**: Guarda y carga el estado de tus listas en un archivo local llamado `Penidentes.json`.
+- **Task Management**: Easily add and delete tasks using an interactive, menu-driven interface.
+- **Status Control**: Toggle task statuses between *Complete* and *Incomplete*.
+- **Data Persistency**: Save your tasks and load them at any time from a local JSON file (`PendientesClass.json`).
 
-## Requisitos
+## Requirements
 
-* Python 3.x
+- **Python 3.x** installed on your system.
+- No third-party libraries or external dependencies are required (it uses the native `json` module).
 
-## Uso
+## Code Structure
 
-1. Ejecuta el script desde tu terminal:
-   ```bash
-   python ListaPendientes.py
+The script is organized using Object-Oriented Programming (OOP) principles:
+
+- `ListaPendientesClass`: Controls the internal logic of the tasks dictionary (adding, deleting, updating status, and displaying).
+- `ModificarArchivo`: Manages the Input/Output (I/O) processes to save or read the JSON file.
+- `main()`: Houses the main application loop and handles the interactive user menu.
+
+## Installation and Usage
+
+1. **Clone or download** the file containing the source code `ListaPendientes.py`.
+2. Open a terminal or command prompt in the directory where the file is located.
+3. Run the script using the following command:
+
+```bash
+python ListaPendientes.py
