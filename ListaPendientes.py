@@ -1,81 +1,86 @@
 import json
 
+# se crea el dicc donde se guardaran los pendientes
 PendientesDicc = {}
+# los pendientes con el valor 0 == incompleto // 1 == completo
 
 
 class ListaPendientesClass:
-    def AgregarPen(self, pendiente):
-        PendientesDicc[pendiente] = 0
+    def AgregarPen(self, pendiente):  # agregar un pendiente
+        PendientesDicc[pendiente] = 0  # crea uno incompleto
         print("El pendiente se agrego correctamente")
 
-    def ElimnarPen(self, pendiente):
-        if pendiente in PendientesDicc:
-            del PendientesDicc[pendiente]
+    def ElimnarPen(self, pendiente):  # eliminar pendientes
+        if pendiente in PendientesDicc:  # esta en el dicc
+            del PendientesDicc[pendiente]  # borra
             print("El pendiente se elimino correctamente")
-        else:
+        else:  # no esta:
             print("No hay tal pendiente en la lista")
 
-    def CambiarPen(self, pendiente):
-        Estado = PendientesDicc.get(pendiente)
-        if Estado == 1:  # para cambiar a incompleta
+    def CambiarPen(self, pendiente):  # pasar de 0 -> 1
+        Estado = PendientesDicc.get(pendiente)  # guarda el estado actual
+        if Estado == 1:  # si esta completo entonces para cambiar a incompleta
             Eleccion = input("Quieres cambiarlo a incompleta?\n1.si 2.no\nElige:")
-            if Eleccion == "1":
-                PendientesDicc[pendiente] = 0
+            if Eleccion == "1":  # si lo quiere cambiar:
+                PendientesDicc[pendiente] = 0  # cambio de valor
                 print("El cambio se realizo correctamente")
-            else:
+            else:  # si no lo quiere cambiar:
                 return
-        elif Estado == 0:  # para cambiar a Completada
+        elif Estado == 0:  # si esta incompleto para cambiar a Completada
             Eleccion = input("Quieres cambiarlo a Completada?\n1.si 2.no\nElige:")
-            if Eleccion == "1":
-                PendientesDicc[pendiente] = 1
+            if Eleccion == "1":  # si lo quiere cambiar:
+                PendientesDicc[pendiente] = 1  # cambia a completa
                 print("El cambio se realizo correctamente")
-            else:
+            else:  # si no lo quiere cambiar:
                 return
 
-    def MostrarPen(self):
+    def MostrarPen(self):  # mostrar los actuales:
         print("Los pendientes actuales son los siguientes:")
-        for pendiente, completo in PendientesDicc.items():
-            if completo == 0:
-                print(f"{pendiente} -> incompleto")
-            elif completo == 1:
-                print(f"{pendiente} -> Completo")
+        for nombre_pendiente, estado in PendientesDicc.items():
+            if estado == 0:  # los incompletos
+                print(f"{nombre_pendiente} -> incompleto")
+            elif estado == 1:  # los completos
+                print(f"{nombre_pendiente} -> Completo")
 
 
-class ModificarArchivo:
-    def cargar(self):
-        global PendientesDicc
+class ModificarArchivo:  # guardar y cargar json
+    def cargar(self):  # cargar json
+        global PendientesDicc  # usar dicc
         try:
+            # abre el archivo en lectura y carga los datos en el dicc principal:
             with open("PendientesClass.json", "r", encoding="utf-8") as archivo:
                 PendientesDicc = json.load(archivo)
                 print("Se cargaron correctamente los datos")
 
-        except Exception as e:
+        except Exception as e:  # en caso de error:
             print(f"no se pudo cargar correctamente\n error: {e}")
 
-    def Guardar(self):
-        global PendientesDicc
+    def Guardar(self):  # guardar
+        global PendientesDicc  # usa dicc global
         try:
+            # abre el arhcivo en modo escribir y guarda el dicc en el json
             with open("PendientesClass.json", "w", encoding="utf-8") as archivo:
                 json.dump(PendientesDicc, archivo, indent=4, ensure_ascii=False)
                 print("Guardo correctamente")
-        except Exception as e:
+        except Exception as e:  # en caso de error:
             print(f"no se pudo guardar correctamente\n error: {e}")
 
-    def Eleccion(self):
-        GuardarCargar = input("1.Guardar\n2.cargar\nElige:")
-        if GuardarCargar == "2":
+    def Eleccion(self):  # eleccion del usuario:
+        EleccionGuar_Carg = input("1.Guardar\n2.cargar\nElige:")
+        if EleccionGuar_Carg == "2":  # cargar
             self.cargar()
-        elif GuardarCargar == "1":
+        elif EleccionGuar_Carg == "1":  # guardar
             self.Guardar()
-        else:
+        else:  # en caso de error:
             print("Digite un valor valido")
 
 
-def main():
+def main():  # main
+    # asigna variables a class:
     Modi = ModificarArchivo()
     pendi = ListaPendientesClass()
 
-    while True:
+    while True:  # menu:
         print("\n\n")
         print("=" * 60)
         print("1.Agregar pendiente")
@@ -90,30 +95,30 @@ def main():
             print("Saliendo...")
             break
         elif Elige == "1":
-            print("\n")
-            print("=" * 60)
+            print("\n")  # style
+            print("=" * 60)  # style
             pendi.AgregarPen(input("Ingrese el pendiente a agregar: "))
         elif Elige == "2":
-            print("\n")
-            print("=" * 60)
+            print("\n")  # style
+            print("=" * 60)  # style
             pendi.ElimnarPen(input("Ingrese el pendiente a Eliminar: "))
         elif Elige == "3":
-            print("\n")
-            print("=" * 60)
+            print("\n")  # style
+            print("=" * 60)  # style
             pendi.MostrarPen()
-            print("\n")
+            print("\n")  # style
             pendi.CambiarPen(input("ingrese el pendiente a cambiar: "))
         elif Elige == "4":
-            print("\n")
-            print("=" * 60)
+            print("\n")  # style
+            print("=" * 60)  # style
             pendi.MostrarPen()
         elif Elige == "5":
-            print("\n")
-            print("=" * 60)
+            print("\n")  # style
+            print("=" * 60)  # style
             Modi.Eleccion()
         else:
             print("ingrese un valor valido")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # inicia main
     main()
